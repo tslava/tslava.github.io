@@ -11,22 +11,22 @@
 <meta property="og:description" content="Gives the team&#x27;s AI tools our code (100+ repositories), docs and live data, with security built in.">
 <meta property="og:url" content="https://tslava.dev/internal-mcp-server.html">
 <meta property="og:site_name" content="Wiaczesław Cyunczyk">
-<meta property="og:image" content="https://tslava.dev/og.png">
+<meta property="og:image" content="https://tslava.dev/og-internal-mcp-server.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Internal MCP server case study: Giving AI assistants company context without giving them the keys">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tslava.dev/og.png">
+<meta name="twitter:image" content="https://tslava.dev/og-internal-mcp-server.png">
 <meta name="twitter:image:alt" content="Internal MCP server case study: Giving AI assistants company context without giving them the keys">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/internal-mcp-server.html#article","headline":"Giving AI assistants company context without giving them the keys","description":"Gives the team's AI tools our code (100+ repositories), docs and live data, with security built in.","url":"https://tslava.dev/internal-mcp-server.html","mainEntityOfPage":"https://tslava.dev/internal-mcp-server.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-11-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"Internal MCP server","item":"https://tslava.dev/internal-mcp-server.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/internal-mcp-server.html#article","headline":"Giving AI assistants company context without giving them the keys","description":"Gives the team's AI tools our code (100+ repositories), docs and live data, with security built in.","url":"https://tslava.dev/internal-mcp-server.html","mainEntityOfPage":"https://tslava.dev/internal-mcp-server.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-12-01","image":"https://tslava.dev/og-internal-mcp-server.png","datePublished":"2026-11-18"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"Internal MCP server","item":"https://tslava.dev/internal-mcp-server.html"}]}]}
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F2B38" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles.css?v=54658229">
+<link rel="stylesheet" href="styles.css?v=293f23ac">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,7 @@
 </aside>
 <main id="main">
 <article class="doc">
-<p class="kicker">Case study · At work · since mid-2025</p>
+<p class="kicker">Case study · At work</p>
 <h1>Giving AI assistants company context without giving them the keys</h1>
 <dl class="facts">
   <div><dt>Strength</dt><dd>Bringing AI into an engineering team</dd></div>
@@ -60,7 +60,7 @@
 <h2 id="what-i-built">What I built</h2>
 <p>One server, built around a few design decisions:</p>
 <ul>
-  <li><b>Safe by default.</b> The assistant reads everything it needs (code, docs, live data) and brings a person a ready result: an answer, a finding, a draft. Actions with an external effect, such as a merge, a published page or an email to a customer, stay with a person, so adopting AI never means losing control.</li>
+  <li><b>Safe by default.</b> The assistant returns an answer, a finding or a customer-email draft grounded in code, documentation and live product data.</li>
   <li><b>Least privilege, reviewed by hand.</b> Each production API is exposed through an allowlist of read endpoints; anything that could reveal secrets was dropped during review. Cloud access runs under a read-only role that cannot read secrets at all.</li>
   <li><b>Gating and audit.</b> Production tools are available only to company accounts, and every call is logged with who made it.</li>
   <li><b>Answers you can trust.</b> Every documentation page is tagged as current, plan or report, and search prefers what is current, so the assistant does not answer from an outdated plan.</li>
@@ -70,7 +70,7 @@
 <h2 id="result">Result</h2>
 <p>The server became the shared base for our AI work. It does not depend on one vendor: every developer on the team connects it to the AI tool they prefer, such as Claude Code, Codex or Cursor. Investigations and research got much faster, because one assistant can look at code, docs, logs, cloud resources and databases in a single conversation. The same server powers an assistant that drafts customer emails for human review.</p>
 
-<p class="note">Last updated: <time datetime="2026-11-17">November 2026</time></p>
+<p class="note">Last updated: <time datetime="2026-12-01">December 2026</time></p>
 
 <aside class="callout">
 <p>A work case, shared at a public level of detail. More on a call. Questions are welcome: <a href="mailto:contact@tslava.dev">contact@tslava.dev</a>.</p>

@@ -112,6 +112,7 @@ img { max-width: 100%; height: auto; }
 .jobs > li { margin: .7em 0; }
 .jobs > li > p { margin: .3em 0; color: var(--mid); }
 .jobs > li > ul { padding-left: 1.3em; color: var(--mid); font-size: 1.0625rem; }
+.jobs > li > p.stack { color: var(--muted); font-size: 1rem; }
 .when { font-family: var(--mono); font-size: .8125rem; color: var(--muted); white-space: nowrap; margin-left: .4em; }
 
 .callout {

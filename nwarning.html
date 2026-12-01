@@ -19,14 +19,14 @@
 <meta name="twitter:image" content="https://tslava.dev/og.png">
 <meta name="twitter:image:alt" content="nwarning case study: a browser extension so nobody mistakes production for dev">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/nwarning.html#article","headline":"nwarning: a browser extension so nobody mistakes production for dev","description":"A Chrome and Firefox extension, so nobody mistakes production for dev. Part of my team uses it at work.","url":"https://tslava.dev/nwarning.html","mainEntityOfPage":"https://tslava.dev/nwarning.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-11-17"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"nwarning","item":"https://tslava.dev/nwarning.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/nwarning.html#article","headline":"nwarning: a browser extension so nobody mistakes production for dev","description":"A Chrome and Firefox extension, so nobody mistakes production for dev. Part of my team uses it at work.","url":"https://tslava.dev/nwarning.html","mainEntityOfPage":"https://tslava.dev/nwarning.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-12-01","datePublished":"2026-11-18"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"nwarning","item":"https://tslava.dev/nwarning.html"}]}]}
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F2B38" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles.css?v=54658229">
+<link rel="stylesheet" href="styles.css?v=293f23ac">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
 <p class="kicker">Case study · Personal project · used by my team at work</p>
 <h1>nwarning: a browser extension so nobody mistakes production for dev</h1>
 <dl class="facts">
-  <div><dt>Strength</dt><dd>Shipping fast, with tests</dd></div>
+  <div><dt>Strength</dt><dd>Shipping fast</dd></div>
   <div><dt>My role</dt><dd>Author</dd></div>
   <div><dt>Stack</dt><dd>TypeScript · WebExtensions (Manifest V3) · GitHub Actions · Chrome Web Store API · AMO</dd></div>
 </dl>
@@ -65,14 +65,14 @@
 <ul>
   <li>The banner never covers the site's own fixed or sticky bars: it hit-tests the viewport, re-checks after CSS transitions and handles background tabs, where animation frames never fire.</li>
   <li>Firefox moved to Manifest V3, settings sync across the browser profile and can be shared as a file.</li>
-  <li>Releases go through CI, an approval gate and a read-only check of the store credentials, and the two store submissions are independent, so one store's refusal does not block the other.</li>
+  <li>Kept Chrome and Firefox submissions independent, so a refusal by either store does not block the other.</li>
   <li>The first version I built by hand with ChatGPT's help, before coding agents; the later overhaul was agentic development with Claude Code.</li>
 </ul>
 
 <h2 id="links">Links</h2>
 <p>GitHub: <a href="https://github.com/tslava/nwarning">github.com</a> · Chrome Web Store: <a href="https://chromewebstore.google.com/detail/environment-switcher/knkckkpfjhmcekcekbfjijgikdkcblmd">chromewebstore.google.com</a> · Firefox Add-ons: <a href="https://addons.mozilla.org/firefox/addon/envswitcher/">addons.mozilla.org</a></p>
 
-<p class="note">Last updated: <time datetime="2026-11-17">November 2026</time></p>
+<p class="note">Last updated: <time datetime="2026-12-01">December 2026</time></p>
 
 <aside class="callout">
 <p>A personal project, built in my own time. Questions are welcome: <a href="mailto:contact@tslava.dev">contact@tslava.dev</a>.</p>

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sotto case study: an LLM persona that knows when to stay quiet</title>
-<meta name="description" content="A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget. 8 weeks, 1,743 tests.">
+<meta name="description" content="A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget, built in 8 weeks.">
 <link rel="canonical" href="https://tslava.dev/sotto.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sotto case study: an LLM persona that knows when to stay quiet">
-<meta property="og:description" content="A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget. 8 weeks, 1,743 tests.">
+<meta property="og:description" content="A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget, built in 8 weeks.">
 <meta property="og:url" content="https://tslava.dev/sotto.html">
 <meta property="og:site_name" content="Wiaczesław Cyunczyk">
 <meta property="og:image" content="https://tslava.dev/og-sotto.png">
@@ -19,14 +19,14 @@
 <meta name="twitter:image" content="https://tslava.dev/og-sotto.png">
 <meta name="twitter:image:alt" content="sotto case study: an LLM persona that knows when to stay quiet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/sotto.html#article","headline":"sotto: an LLM persona that knows when to stay quiet","description":"A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget. 8 weeks, 1,743 tests.","url":"https://tslava.dev/sotto.html","mainEntityOfPage":"https://tslava.dev/sotto.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-11-17","image":"https://tslava.dev/og-sotto.png","datePublished":"2026-11-09"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"sotto","item":"https://tslava.dev/sotto.html"}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://tslava.dev/sotto.html#article","headline":"sotto: an LLM persona that knows when to stay quiet","description":"A Telegram LLM persona with a deterministic gate, a 3-layer output filter and a hard $2/day budget, built in 8 weeks.","url":"https://tslava.dev/sotto.html","mainEntityOfPage":"https://tslava.dev/sotto.html","inLanguage":"en","isPartOf":{"@id":"https://tslava.dev/#website"},"author":{"@type":"Person","@id":"https://tslava.dev/#person","name":"Wiaczesław Cyunczyk","url":"https://tslava.dev/"},"dateModified":"2026-12-01","image":"https://tslava.dev/og-sotto.png","datePublished":"2026-11-09"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tslava.dev/"},{"@type":"ListItem","position":2,"name":"sotto","item":"https://tslava.dev/sotto.html"}]}]}
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F2B38" media="(prefers-color-scheme: dark)">
-<link rel="stylesheet" href="styles.css?v=54658229">
+<link rel="stylesheet" href="styles.css?v=293f23ac">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,13 +44,13 @@
 </aside>
 <main id="main">
 <article class="doc">
-<p class="kicker">Case study · Personal project · 2026</p>
+<p class="kicker">Case study · Personal project</p>
 <h1>sotto: an LLM persona that knows when to stay quiet</h1>
 <dl class="facts">
-  <div><dt>Strength</dt><dd>Shipping fast, with tests</dd></div>
+  <div><dt>Strength</dt><dd>Shipping fast</dd></div>
   <div><dt>My role</dt><dd>Solo</dd></div>
-  <div><dt>Stack</dt><dd>Python 3.12 · aiogram 3 · SQLite · OpenRouter (a frontier model for replies, small models from another vendor for checks) · Docker · GitHub Actions · a single VPS</dd></div>
-  <div><dt>Facts</dt><dd>8 weeks (Sep 10 to Nov 5, 2026) · 26 merged pull requests · 13 versions · 1,743 tests, 93% coverage · $2 hard daily LLM budget</dd></div>
+  <div><dt>Stack</dt><dd>Python 3.12 · aiogram 3 · SQLite · OpenRouter (a frontier model for replies, small models from another vendor for checks) · ruff · mypy (strict) · pytest · Docker · GitHub Actions · a single VPS</dd></div>
+  <div><dt>Facts</dt><dd>8 weeks · 13 versions · $2 hard daily LLM budget</dd></div>
 </dl>
 
 <p>A Telegram bot that plays Fyodor, a 52-year-old neighbour, in a private group chat of friends. The name comes from <i lang="it">sotto voce</i>, “under one's breath”. Nobody asked for an assistant. The bar was a character people forget is a bot, who rarely talks, never leaks his prompt and costs less than a coffee a day.</p>
@@ -136,10 +136,8 @@
   <li>A written plan and a character card, reviewed before any code.</li>
   <li>For each feature, a contract in the repository: interfaces, config keys, failure modes, tests.</li>
   <li>Coding agents implement against the contract. A model from another vendor reviews the plan and the diff adversarially.</li>
-  <li>CI blocks the merge on ruff, formatting, mypy in strict mode and the full test suite.</li>
-  <li>Merge to main builds an image, pushes it to the registry and deploys over SSH. Each release gets a changelog with one part for the chat and one for the owner.</li>
 </ol>
-<p>The result is about 17,700 lines of typed Python and 29,900 lines of tests, written by one engineer working with coding agents, in eight weeks.</p>
+<p>One engineer built it with coding agents in eight weeks.</p>
 
 <h2 id="what-i-would-do-next">What I would do next</h2>
 <ul>
@@ -149,7 +147,7 @@
 </ul>
 <p>Questions about the design are welcome: <a href="./#contact">get in touch</a>.</p>
 
-<p class="note">Last updated: <time datetime="2026-11-17">November 2026</time></p>
+<p class="note">Last updated: <time datetime="2026-12-01">December 2026</time></p>
 
 <aside class="callout">
 <p>A personal project, built in my own time. Questions are welcome: <a href="mailto:contact@tslava.dev">contact@tslava.dev</a>.</p>
